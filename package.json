@@ -1,0 +1,31 @@
+{
+  "name": "replaypulse-x402",
+  "version": "1.0.0",
+  "description": "Deterministic Workflow Retry & Replay Trace Auditor: catch duplicate side-effects, missing effects, input drift, and insufficient observed runs via x402 ($0.002) & MCP.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "replaypulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "workflow",
+    "replay",
+    "idempotency",
+    "retry-audit",
+    "temporal",
+    "langgraph",
+    "x402",
+    "mcp",
+    "ai-agent",
+    "deterministic"
+  ],
+  "author": "Gewenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
