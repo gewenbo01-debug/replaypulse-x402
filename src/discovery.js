@@ -183,6 +183,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           operationId: "auditWorkflowReplayPost",
           summary: "Audit a redacted workflow retry trace ($0.002 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: String(PRICING.checkUsd), currency: "USD" },
+          },
           requestBody: {
             required: true,
             content: {
@@ -208,6 +212,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           operationId: "diffWorkflowReplaysPost",
           summary: "Compare baseline vs replay workflow traces ($0.003 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: String(PRICING.diffUsd), currency: "USD" },
+          },
           requestBody: {
             required: true,
             content: {
@@ -230,6 +238,10 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           operationId: "getRetryFixturesGet",
           summary: "Generate redacted retry chaos fixtures with expected assertions ($0.002 Base USDC)",
+          "x-payment-info": {
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: String(PRICING.fixturesUsd), currency: "USD" },
+          },
           parameters: [
             { name: "scenario", in: "query", required: false, schema: { type: "string", default: "all" } },
             { name: "workflowId", in: "query", required: false, schema: { type: "string", default: "wf-checkout-retry" } },

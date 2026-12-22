@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gewenbo01-debug/replaypulse-x402",
-  "description": "Deterministic workflow retry & replay trace auditor: catch duplicate side-effects, missing effects, input drift & insufficient runs via x402 & MCP.",
+  "description": "Audit workflow retry traces for duplicate effects, missing steps & input drift via x402 & MCP.",
   "repository": {
     "url": "https://github.com/gewenbo01-debug/replaypulse-x402",
     "source": "github"
