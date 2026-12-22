@@ -147,6 +147,7 @@ export function encodeBase64Json(obj) {
 export function buildCompactPaymentHeader({ amountAtomic, resourceUrl, description }) {
   return encodeBase64Json({
     x402Version: 2,
+    resource: { url: resourceUrl, description, mimeType: "application/json" },
     accepts: [buildPaymentRequirements({ amountAtomic, resourceUrl, description })],
   });
 }

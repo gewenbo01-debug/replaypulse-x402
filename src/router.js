@@ -428,7 +428,11 @@ export async function routeRequest(req, res) {
           queryParams: { scenario: "all", workflowId: "wf-checkout-retry" },
           bodyParams: { scenario: "all", workflowId: "wf-checkout-retry" },
           requiredParams: [],
-          outputExample: getSampleFixtures(),
+          outputExample: {
+            ok: true,
+            count: 5,
+            fixtures: [getSampleFixtures().fixtures[0]],
+          },
         },
         validateInput: () => {
           const check = validateFixturesInput({ scenario, workflowId });
