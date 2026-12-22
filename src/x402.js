@@ -45,6 +45,11 @@ export function buildPaymentRequiredBody({
   const requiredParams = bazaarMeta?.requiredParams || [];
   const outputExample = bazaarMeta?.outputExample || getSampleCheck("duplicate_charge");
 
+  const inputInfo =
+    method === "GET"
+      ? { type: "http", method, queryParams }
+      : { type: "http", method, bodyType: "json", body: bodyParams };
+
   const inputSchemaProps =
     method === "GET"
       ? {
@@ -55,6 +60,7 @@ export function buildPaymentRequiredBody({
           },
         }
       : {
+          bodyType: { type: "string", const: "json" },
           body: {
             type: "object",
             properties: Object.fromEntries(
@@ -95,9 +101,7 @@ export function buildPaymentRequiredBody({
         tags: ["workflow-replay", "idempotency", "retry-audit", "trace-diff", "x402"],
         info: {
           input: {
-            type: "http",
-            method,
-            ...(method === "GET" ? { queryParams } : { bodyParams }),
+            ...inputInfo,
             headers: {
               "PAYMENT-SIGNATURE": "x402 EIP-3009 USDC payment signature (Base mainnet)",
             },
