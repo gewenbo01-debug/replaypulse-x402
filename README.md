@@ -1,4 +1,6 @@
 # ReplayPulse x402
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-replaypulse-x402-2b7734c3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-replaypulse-x402-2b7734c3)
+
 
 Deterministic workflow retry & replay trace auditor for autonomous agents and distributed pipelines. Catch duplicate side-effects, missing required effects, input hash drift, and insufficient observed runs from **$0.002 USDC on Base** (50x cheaper than $0.10 alternatives) or self-host the **$19 8-file MIT Kit**.
 
